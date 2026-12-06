@@ -59,7 +59,7 @@
   }
 
   .board{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:34px 18px;margin-top:84px;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:34px 18px;margin-top:40px;
   }
   @media (min-width:620px){ .board{grid-template-columns:repeat(3,1fr);gap:44px 26px} .sticky{right:-30px} }
 
@@ -182,12 +182,10 @@
   .toast{position:fixed;left:50%;bottom:28px;z-index:70;background:#fff3a8;padding:8px 16px 10px;font-family:"Caveat",cursive;font-size:24px;
     box-shadow:1px 4px 10px rgba(60,40,20,.22);transform:translateX(-50%) rotate(-2deg) translateY(30px);opacity:0;transition:all .35s ease;pointer-events:none;max-width:86vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) rotate(-2deg) translateY(0)}
-  .cheese{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin:-22px 0 32px;line-height:30px}
-  .cheese .lbl{font-family:"Caveat",cursive;font-size:21px;color:var(--pencil)}
-  .cheese svg{width:24px;height:20px;transform:rotate(-6deg)}
-  .cheese .why{font-family:"Caveat",cursive;font-size:21px;color:var(--red);transform:rotate(-1.5deg);flex-basis:100%;line-height:24px}
-  .warn{position:absolute;left:8px;bottom:-62px;width:150px;padding:7px 9px 9px;background:#ffd9c9;font-family:"Caveat",cursive;font-size:17px;
-    line-height:1.05;transform:rotate(-3deg);box-shadow:1px 3px 6px rgba(60,40,20,.16)}
+  .cheese{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:10px 0 0;line-height:20px;opacity:.5}
+  .cheese .lbl{font-family:"Patrick Hand",cursive;font-size:13px;color:var(--pencil);margin-right:3px}
+  .cheese svg{width:14px;height:12px}
+  .cheese .why{font-family:"Patrick Hand",cursive;font-size:13px;color:var(--pencil);margin-left:6px}
   .scrib{position:relative;white-space:nowrap;color:var(--pencil)}
   .scrib::after{content:"";position:absolute;left:-3px;right:-3px;top:46%;height:9px;
     background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 9' preserveAspectRatio='none'><path d='M1 6 L7 2 L12 7 L18 2 L24 7 L30 2 L36 7 L42 2 L48 7 L54 2 L59 5' fill='none' stroke='%233d342c' stroke-width='1.6' stroke-linejoin='round'/></svg>") center/100% 100% no-repeat}
@@ -222,7 +220,6 @@
     <p class="from">for maddy, from jackson</p>
     <button class="bigdaisy" id="bigdaisy" aria-label="a daisy"></button>
     <div class="sticky">psst. one of these daisies is hiding something</div>
-    <div class="warn">warning: contains cheese. i'm aware. i did it anyway.</div>
   </header>
 
   <section class="board" id="board"></section>
@@ -232,8 +229,9 @@
   <section class="board" id="decboard"></section>
 
   <footer>
-    made for maddy (please don't ask how long this took)<br>(also yes, i know it's cheesy. that's the point)
+    made for maddy (please don't ask how long this took)
     <div class="tiny">p.s. you can always just say door.</div>
+    <div class="tiny" style="font-size:12px;opacity:.45;margin-top:10px">(yes i know it's cheesy)</div>
   </footer>
 </main>
 
@@ -570,10 +568,7 @@ function render(L){
   wob = seeded(hashStr(L.id));
   const marks = [0, 1].map(i => `<svg class="margin-doodle" viewBox="0 0 22 22" style="top:${180 + i * 260 + Math.round(wob() * 120)}px;transform:rotate(${Math.round(wob() * 40 - 20)}deg)">${DOODLES[Math.floor(wob() * DOODLES.length)]}</svg>`).join("");
   let html = `<span class="tape"></span><h2>open when ${L.when}</h2>`;
-  if (CHEESE[L.id]){
-    const [n, why] = CHEESE[L.id];
-    html += `<div class="cheese"><span class="lbl">cheese level:</span>${[0,1,2,3,4].map(i => wedge(i < n)).join("")}<span class="why">${why}</span></div>`;
-  }
+
   let list = null;
   L.body.forEach(line => {
     if (line.startsWith("- ")){
@@ -590,6 +585,10 @@ function render(L){
   html += `<p class="sig">love, jackson :V :v</p>`;
   const msg = `dear jackson, i just opened "open when ${L.when}" and `;
   html += `<p class="wb-row"><a class="writeback" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">write back ✎</a></p>`;
+  if (CHEESE[L.id]){
+    const [n, why] = CHEESE[L.id];
+    html += `<div class="cheese"><span class="lbl">cheese:</span>${[0,1,2,3,4].map(i => wedge(i < n)).join("")}<span class="why">(${why})</span></div>`;
+  }
   return marks + scrib(html);
 }
 
