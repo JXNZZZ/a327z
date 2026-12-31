@@ -224,7 +224,7 @@
 
   <section class="board" id="board"></section>
 
-  <h3 class="month-title">december ones</h3>
+  <h3 class="month-title">december ones (and one for january)</h3>
   <p class="month-sub">these only open on the day. no cheating.</p>
   <section class="board" id="decboard"></section>
 
@@ -403,16 +403,32 @@ const DECEMBER = [
       "i hope today is cozy. lots of food, family, presents, and at least one hand turkey (wrong holiday, i know, still do it).",
       "here's to a lot more months. love you."
     ]},
-  { id:"nye", when:"it's new year's eve", unlock:[2026,12,31], c:"#dcd6ec", s:"#f6e3a8",
+  { id:"nye26", when:"it's new year's eve", unlock:[2026,12,31], c:"#dcd6ec", s:"#f6e3a8",
     body:[
-      "last day of the year!",
-      "2026 is the year we started, so it's already won. nothing else even comes close.",
-      "some 2027 plans, for us:",
-      "- actually watch every ghibli movie together",
-      "- a proper mario kart rematch (i'm training)",
-      "- learn enough japanese to say something nicer than とてもねむい",
-      "- more couch days. so many couch days",
-      "happy new year maddy. see you in 2027 :)"
+      "Hi Maddy,",
+      "Before this year finishes I wanted to say thank you.",
+      "At the start of 2026 we hadn't even messaged each other. Now you're the person I want to tell everything to.",
+      "Some things from this year I want to keep:",
+      "- Playing Split Fiction with you on that really cozy day",
+      "- The cookbook you made me. I still can't believe you made that",
+      "- You and Cora finishing six puzzles in an hour",
+      "- Baking with you yesterday. My family loved it",
+      "I know some parts of this year were hard for you. You kept going, and you were still so kind to everyone. I really look up to you for that.",
+      "You don't have to change anything about yourself for next year. I like you how you are.",
+      "Happy New Year's Eve. I'm so glad I got to know you this year."
+    ]},
+  { id:"nyd", when:"it's new year's day", unlock:[2027,1,1], c:"#cfe0e6", s:"#f2c4c4",
+    body:[
+      "Happy New Year Maddy!!",
+      "I hope you got to sleep in. You don't have to do anything big today.",
+      "Instead of resolutions, here's what I'm looking forward to:",
+      "- Planning our Halloween costumes. We've got ten months, so they should be pretty good",
+      "- Seeing the first thing you make with your sewing machine",
+      "- Going swimming when it's properly sunny",
+      "- Your massive growth spurt. Still waiting hehe",
+      "Your exam results come out this month too. If you get nervous, call me and we can look at them together. Whatever they say, I've heard your Japanese and it's amazing.",
+      "And if some days this year are hard, you can tell me about those too. I want to hear about all of it, not just the good bits.",
+      "What are you looking forward to? Write back and tell me, and I'll add it to the list :)"
     ]}
 ];
 const CHEESE = {
@@ -431,7 +447,8 @@ const CHEESE = {
   hike:[2, "hard to be cheesy in a tent"],
   bday:[3, "it's my birthday, i'm allowed"],
   xmas:[5, "christmas AND an anniversary. the cheese was unavoidable"],
-  nye:[3, "new year, same cheese"],
+  nye26:[1, "just a tiny bit"],
+  nyd:[1, "saving the rest for later"],
   secret:[4, "you found the hidden cheese"]
 };
 const wedge = full => `<svg viewBox="0 0 24 20"><path d="M2 16 L21 16 L21 8 L4 4 Z" fill="${full ? "#f2c14e" : "none"}" stroke="#6b6056" stroke-width="1.4" stroke-linejoin="round"/>${full ? '<circle cx="9" cy="11" r="1.6" fill="#d9a531"/><circle cx="15.5" cy="12.5" r="1.2" fill="#d9a531"/>' : ""}</svg>`;
@@ -504,10 +521,10 @@ DECEMBER.forEach((L, i) => {
   const b = document.createElement("button");
   b.className = "env" + (open ? "" : " locked") + (opened[L.id] ? " was-opened" : "");
   b.style.setProperty("--c", L.c);
-  b.style.setProperty("--r", [2.4, -2.8, 1.6, -1.2][i] + "deg");
-  const day = `${L.unlock[2]} dec`;
+  b.style.setProperty("--r", [2.4, -2.8, 1.6, -1.2, 2][i] + "deg");
+  const day = `${L.unlock[2]} ${months[L.unlock[1] - 1]}`;
   b.innerHTML = `
-    <span class="tape" style="--t:${[4, -6, 2, -3][i]}deg"></span>
+    <span class="tape" style="--t:${[4, -6, 2, -3, 5][i]}deg"></span>
     <span class="stamp" style="--s:${L.s}">${daisySVG(hashStr(L.id), "100%", 11)}</span>
     ${open ? `<span class="opened-mark">${opened[L.id] ? "opened " + opened[L.id] : ""}</span>` : `<span class="lock">${lockSVG} not yet! ${day}</span>`}
     <span class="label"><small>open when</small>${L.when}</span>`;
